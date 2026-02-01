@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Valentine?</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #ffe4ec, #ffd6e6);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 32px 24px;
+      border-radius: 22px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+      width: min(820px, 94vw);
+      text-align: center;
+      position: relative;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4vw, 44px);
+      margin: 0 0 10px;
+    }
+
+    .sub {
+      font-size: 20px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 150px;
+    }
+
+    button {
+      padding: 16px 22px;
+      font-size: 18px;
+      font-weight: 800;
+      border-radius: 16px;
+      border: none;
+      cursor: pointer;
+      min-width: 190px;
+    }
+
+    #yesBtn {
+      background: #22c55e;
+      color: white;
+    }
+
+    #noBtn {
+      background: #ef4444;
+      color: white;
+      position: absolute;
+      left: 50%;
+      top: 70%;
+      transform: translate(-50%, -50%);
+    }
+
+    .result {
+      display: none;
+      font-size: 22px;
+      font-weight: 900;
+      margin-top: 18px;
+    }
+
+    .result.show {
+      display: block;
+    }
+
+    /* CAT IMAGES */
+    .meme {
+      position: absolute;
+      width: 150px;
+      pointer-events: none;
+    }
+
+    .left {
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%) rotate(-6deg);
+    }
+
+    .right {
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%) rotate(6deg);
+    }
+
+    @media (max-width: 700px) {
+      .meme {
+        width: 120px;
+        top: 14px;
+      }
+      .left {
+        left: 10px;
+        transform: rotate(-6deg);
+      }
+      .right {
+        right: 10px;
+        transform: rotate(6deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+
+    <!-- CATS (HIDDEN UNTIL YES) -->
+    <img class="meme left" src="cat2.gif" id="leftCat" hidden>
+    <img class="meme right" src="cat1.gif" id="rightCat" hidden>
+
+    <h1>Sruti, will you be my Valentine? 💘</h1>
+    <div class="sub">(Choose wisely 😌)</div>
+
+    <div class="buttons" id="arena">
+      <button id="yesBtn">Yes 💗</button>
+      <button id="noBtn">No 😐</button>
+    </div>
+
+    <div class="result" id="result">
+      WOOOOO LFGGGGG #Swag #WEUP 😭💖
+    </div>
+
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const arena = document.getElementById("arena");
+    const result = document.getElementById("result");
+
+    function moveNo() {
+      const a = arena.getBoundingClientRect();
+      const b = noBtn.getBoundingClientRect();
+      const x = Math.random() * (a.width - b.width);
+      const y = Math.random() * (a.height - b.height);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+      noBtn.style.transform = "translate(0,0)";
+    }
+
+    noBtn.addEventListener("mouseenter", moveNo);
+    noBtn.addEventListener("click", moveNo);
+
+    arena.addEventListener("mousemove", e => {
+      const r = noBtn.getBoundingClientRect();
+      const d = Math.hypot(r.x - e.clientX, r.y - e.clientY);
+      if (d < 160) moveNo();
+    });
+
+    yesBtn.addEventListener("click", () => {
+      document.getElementById("leftCat").hidden = false;
+      document.getElementById("rightCat").hidden = false;
+
+      result.classList.add("show");
+      noBtn.style.display = "none";
+      yesBtn.textContent = "Locked in ✅";
+      yesBtn.disabled = true;
+    });
+
+    window.onload = moveNo;
+  </script>
+
+</body>
+</html>
